@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohaib Boutadjine | Portfolio & Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #020202; color: white; scroll-behavior: smooth; }
+
+        /* Video Background Styling */
+        .video-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2; opacity: 0.6;
+        }
+        .video-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(2,2,2,0.4), #020202); z-index: -1;
+        }
+
+        .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
+        
+        /* Orbit Animation for SB logo */
+        .orbit-spin { animation: spin 4s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .uiverse-btn {
+            position: relative; padding: 12px 35px; background: #10b981; font-size: 16px;
+            font-weight: 800; color: #111; border-radius: 12px; transition: 0.4s;
+            cursor: pointer; border: none; overflow: hidden;
+        }
+        .uiverse-btn:hover { box-shadow: 0 0 30px #10b981; transform: scale(1.05); }
+
+        /* Skill badges */
+        .skill-tag { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: 600; color: #10b981; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Navbar -->
+        <nav class="fixed top-0 w-full z-[1000] glass flex justify-between items-center px-6 md:px-20 py-5">
+            <div class="flex items-center gap-3">
+                <div class="relative w-10 h-10 flex items-center justify-center">
+                    <div class="absolute w-full h-full border-2 border-emerald-500 border-t-transparent rounded-full orbit-spin"></div>
+                    <span class="text-emerald-500 font-bold">SB</span>
+                </div>
+                <span class="text-xl font-black tracking-widest uppercase">SOHAIB.DEV</span>
+            </div>
+            <div class="hidden md:flex gap-10 text-gray-400 text-xs font-bold uppercase tracking-[0.2em]">
+                <a href="#home" class="hover:text-emerald-400">Home</a>
+                <a href="#education" class="hover:text-emerald-400">Education</a>
+                <a href="#experience" class="hover:text-emerald-400">Experience</a>
+                <a href="#skills" class="hover:text-emerald-400">Skills</a>
+                <a href="#contact" class="hover:text-emerald-400">Contact</a>
+            </div>
+        </nav>
+
+        <!-- Hero Section with Video -->
+        <header id="home" class="relative min-h-screen flex items-center justify-center text-center px-6">
+            <!-- Video Background -->
+            <video autoplay muted loop playsinline class="video-bg">
+                <source src="background.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+
+            <div class="relative z-10">
+                <p class="text-emerald-400 font-mono tracking-[0.5em] mb-4 uppercase text-sm animate-pulse">System Engineer & Frontend Developer</p>
+                <h1 class="text-6xl md:text-[100px] font-black leading-none mb-6">
+                    SOHAIB <br> <span class="text-emerald-500">BOUTADJINE</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-gray-300 text-lg mb-10 leading-relaxed">
+                    Based in Algiers. Combining <b>Bibliothéconomie</b> expertise with <b>Advanced Programming</b> to engineer perfect information systems.
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <a href="#contact" class="uiverse-btn">Let's Work Together</a>
+                    <a href="#education" class="px-8 py-3 glass rounded-xl hover:bg-white/5 transition">Explore My CV</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- EDUCATION SECTION (From CV) -->
+        <section id="education" class="py-32 px-6 max-w-5xl mx-auto">
+            <h2 class="text-4xl font-black mb-16 italic text-center uppercase tracking-widest"><span class="text-emerald-500">Education</span> & Degrees</h2>
+            <div class="space-y-10">
+                <div class="glass p-8 rounded-3xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 bg-emerald-500 text-black font-bold text-xs rounded-bl-xl">Expected 2025</div>
+                    <h3 class="text-2xl font-bold">Master in Bibliothéconomie</h3>
+                    <p class="text-emerald-400 font-semibold mb-4 text-sm uppercase">Specialty: Technology and Information Engineering</p>
+                    <p class="text-gray-400 italic">University of Algiers 2</p>
+                </div>
+                <div class="glass p-8 rounded-3xl opacity-80 group">
+                    <h3 class="text-2xl font-bold">Licence in Bibliothéconomie</h3>
+                    <p class="text-emerald-400 font-semibold mb-4 text-sm uppercase">Specialty: Information Technology and Documentation</p>
+                    <p class="text-gray-400 italic">University of Algiers 2 (Graduated 2023)</p>
+                </div>
+                <div class="glass p-8 rounded-3xl opacity-60">
+                    <h3 class="text-xl font-bold">Baccalauréat</h3>
+                    <p class="text-gray-400 italic text-sm">Lettres et Philosophie (2020)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE (From CV) -->
+        <section id="experience" class="py-32 px-6 bg-zinc-950/50">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-4xl font-black mb-16 italic text-center uppercase tracking-widest">Professional <span class="text-emerald-500">Experience</span></h2>
+                
+                <div class="space-y-16">
+                    <!-- Exp 1 -->
+                    <div class="relative pl-10 border-l-2 border-emerald-500/30">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-emerald-500 rounded-full shadow-[0_0_15px_#10b981]"></div>
+                        <h3 class="text-2xl font-bold tracking-tight uppercase">Practical Internship - Librarian</h3>
+                        <p class="text-emerald-400 font-mono mb-6">Mohamed Lamine Debaghine Hospital, Bab El Oued | 6 Months</p>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-400 text-sm">
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> Organized medical documentary resources.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> Cataloging and indexing specialized documents.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> Implementation of classification systems.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-check-circle text-emerald-500 mt-1"></i> Digitization and archiving of documents.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="relative pl-10 border-l-2 border-white/10">
+                        <div class="absolute -left-[9px] top-0 w-4 h-4 bg-zinc-800 rounded-full"></div>
+                        <h3 class="text-2xl font-bold tracking-tight uppercase opacity-80">Practical Internship - Librarian</h3>
+                        <p class="text-gray-500 font-mono mb-6">Central Library, University of Algiers 2 | 6 Months</p>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-500 text-sm">
+                            <li class="flex items-start gap-2"><i class="fas fa-chevron-right text-emerald-500/50 mt-1"></i> Guided and oriented users.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-chevron-right text-emerald-500/50 mt-1"></i> Managed document loans and returns.</li>
+                            <li class="flex items-start gap-2"><i class="fas fa-chevron-right text-emerald-500/50 mt-1"></i> Assisted in using automated catalogs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS & LANGUAGES (From CV) -->
+        <section id="skills" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Tech Skills -->
+                <div class="glass p-10 rounded-[40px]">
+                    <div class="text-emerald-400 mb-6 text-2xl"><i class="fas fa-terminal"></i></div>
+                    <h3 class="text-xl font-bold mb-6 uppercase tracking-widest">Tech Skills</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">HTML/CSS</span> <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React.js</span> <span class="skill-tag">C# (.NET)</span>
+                        <span class="skill-tag">WPF / WinForms</span> <span class="skill-tag">SQL Server</span>
+                    </div>
+                </div>
+                <!-- Bibliothéconomie -->
+                <div class="glass p-10 rounded-[40px]">
+                    <div class="text-cyan-400 mb-6 text-2xl"><i class="fas fa-book"></i></div>
+                    <h3 class="text-xl font-bold mb-6 uppercase tracking-widest">Information Sci</h3>
+                    <ul class="text-gray-400 text-sm space-y-3">
+                        <li>Digital Information Management</li>
+                        <li>Cataloging & Indexing</li>
+                        <li>Advanced Documentary Research</li>
+                        <li>Resource Classification</li>
+                    </ul>
+                </div>
+                <!-- Languages -->
+                <div class="glass p-10 rounded-[40px]">
+                    <div class="text-white mb-6 text-2xl"><i class="fas fa-language"></i></div>
+                    <h3 class="text-xl font-bold mb-6 uppercase tracking-widest">Languages</h3>
+                    <div class="space-y-4 text-sm font-bold">
+                        <div class="flex justify-between"><span>Arabic</span> <span class="text-emerald-500">Native</span></div>
+                        <div class="flex justify-between"><span>French</span> <span class="text-emerald-500">Good</span></div>
+                        <div class="flex justify-between"><span>English</span> <span class="text-emerald-500">Good</span></div>
+                    </div>
+                    <!-- Microsoft Cert Badge -->
+                    <div class="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center gap-4">
+                        <i class="fab fa-microsoft text-emerald-500 text-2xl"></i>
+                        <div>
+                            <p class="text-[10px] uppercase font-black tracking-widest text-emerald-400">Certified 2025</p>
+                            <p class="text-xs font-bold">Foundational C#</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact" class="py-32 px-6 bg-gradient-to-t from-emerald-950/10 to-transparent">
+            <div class="max-w-3xl mx-auto glass p-10 md:p-16 rounded-[50px]">
+                <h2 class="text-4xl font-black mb-4 italic">Let's build the future.</h2>
+                <p class="text-gray-400 mb-12">I'm currently looking for new opportunities in software development or information systems engineering.</p>
+                
+                <form action="https://formspree.io/f/mdakkjnp" method="POST" class="space-y-6">
+                    <input type="text" name="name" required placeholder="Full Name" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-emerald-500 transition">
+                    <input type="email" name="email" required placeholder="Email Address" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-emerald-500 transition">
+                    <textarea name="message" rows="5" required placeholder="Your message..." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl outline-none focus:border-emerald-500 transition"></textarea>
+                    <button type="submit" class="uiverse-btn w-full">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="py-12 text-center text-gray-600 text-[10px] font-bold uppercase tracking-[0.5em]">
+            &copy; 2026 Sohaib Boutadjine | Algiers, Algeria
+        </footer>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+        createApp({}).mount('#app')
+    </script>
+</body>
+</html>
